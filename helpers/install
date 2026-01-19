@@ -1,0 +1,18 @@
+#! /usr/bin/env Rscript
+
+# list of dependencies
+packages <- c("shiny","dplyr","ggplot2","ggExtra","readr")
+
+# Check if packages installed already
+cat("Checking for list of packages:", paste(packages, collapse = ", "), "\n")
+
+installed_packages <- packages %in% rownames(installed.packages())
+
+if (any(installed_packages == FALSE)) {
+  install.packages(packages[!installed_packages])
+} else {
+  cat("...packages already installed!\n")
+}
+
+cat("Printing library install paths...\n")
+print(.libPaths())

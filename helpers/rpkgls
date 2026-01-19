@@ -1,0 +1,6 @@
+#! /usr/bin/env Rscript
+
+deps_list <- tools::package_dependencies("shiny", recursive = TRUE)
+
+print(deps_list$shiny)
+
